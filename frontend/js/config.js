@@ -6,7 +6,7 @@
  * Se permanecer vazio em produção, o sistema inicia diretamente em Modo Demo Offline.
  */
 (function () {
-  const PROD_API_URL = "";
+  const PROD_API_URL = "https://pirates-mission-brussels-stages.trycloudflare.com/api/v1";
   const host = window.location.hostname;
   const isLocal = host === "localhost" || host === "127.0.0.1" || window.location.protocol === "file:";
 
