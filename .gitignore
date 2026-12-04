@@ -1,0 +1,26 @@
+# Ambientes e Segredos (NUNCA versionar credenciais reais)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Logs e Temporários
+*.log
+logs/
+
+# Sistema Operacional / IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

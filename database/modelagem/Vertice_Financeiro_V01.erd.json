@@ -1,0 +1,483 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 100,
+    "originY": 100,
+    "zoomLevel": 0.9,
+    "show": 511,
+    "database": 16,
+    "databaseName": "Vertice_Financeiro_Supabase_demo_financeiro",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+      "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+      "b747f959-f243-5c00-ae17-76557de674ba"
+    ],
+    "relationshipIds": [
+      "5995a98e-09ad-5dd1-a158-acccf08c6b30",
+      "8f4d855c-5786-51c3-a2a7-854d73bb182d"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "94da5743-62fc-5288-8c47-8685cd4b4ccc": {
+        "id": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "contas_bancarias",
+        "comment": "Contas bancarias corporativas e saldos iniciais de abertura (2026)",
+        "columnIds": [
+          "49c8f753-798a-5f1b-9abe-c145e01a267d",
+          "a996cde1-09fb-5e8b-ae47-05e1c7858008",
+          "09c532f0-bdb4-504a-863a-be3cdd126b53",
+          "e025237d-aae2-5c4c-8919-fe300e754071",
+          "8ddc693c-b9dd-51aa-8044-f430bd2c3d67",
+          "b92ade59-8cb6-50eb-ae12-d3f2bd20cccb",
+          "776ef481-9f8d-501a-ae2f-30ea7a6587bb",
+          "156a3cc9-8f6c-5aab-80dc-4d44e7939c6c",
+          "d483e743-8a87-50d4-ba1c-bdc03fe7c43f",
+          "b89fdf3c-3acd-5962-8611-8a9df140be72",
+          "0489ace8-8f7f-55fa-9101-d1bd3e7d75a3",
+          "cd3cd792-c05c-5a87-b329-8da672a7525a",
+          "606d50ae-d4e3-5d18-934a-0ca16c79f8b7"
+        ],
+        "ui": {
+          "x": -52.6982,
+          "y": 14.1267,
+          "color": "#F97316"
+        }
+      },
+      "b747f959-f243-5c00-ae17-76557de674ba": {
+        "id": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "lancamentos_financeiros",
+        "comment": "Movimentacoes financeiras (receitas, impostos, custos, despesas e rendimentos)",
+        "columnIds": [
+          "de0052cf-c648-56fa-b1a2-09443997f755",
+          "a67b7e7f-9808-5d51-93f2-7ba24711536e",
+          "297529d6-348f-545e-b634-147547622ba9",
+          "d02a961c-cbfa-59cc-bd33-b49f14b6f95c",
+          "2656210d-5881-5c9c-9f3e-93db68c914d7",
+          "20e3ff6b-6401-5a30-973c-0ad6445bb346",
+          "3cced34e-6697-50e1-bcea-d48b04faac2d",
+          "fe104095-7721-5b24-86ef-ff17eda3e32f",
+          "c3959a9e-cc5e-5d97-9ccb-e1a386da0b85",
+          "d7ecd125-6a2a-542a-b01f-2091a060e1b3",
+          "ed9218d6-7fe8-5ab5-a2b8-a5cd406da4e8",
+          "30ce8261-c414-5582-9838-c31eb0377bd9",
+          "f951dd63-90a7-583a-8240-6c1923508b72",
+          "053ebf45-2ff6-58e5-90fe-0261f3773918",
+          "bb7955f3-c23b-5dc4-9010-f74e43386d34",
+          "d226623c-6445-589b-ba78-1e5b8815b1d2"
+        ],
+        "ui": {
+          "x": 797.1436,
+          "y": -21.4294,
+          "color": "#10B981"
+        }
+      },
+      "bff1e8d9-2ebc-530b-b847-bd62afffbb7a": {
+        "id": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "categorias_financeiras",
+        "comment": "Plano de contas gerencial com mapeamento para grupos da DRE",
+        "columnIds": [
+          "5917cc45-8ef5-5b72-8413-095b915c2d4d",
+          "cfd586e3-a708-585f-b621-6219e4fe00d7",
+          "302e84cf-3b7d-54e6-9880-afda72599165",
+          "ea859273-2505-5f26-8e77-c8e05aebb739",
+          "0bff7884-46e5-566e-ba0f-9147318448f2",
+          "4ea49e9a-87ee-545d-b6a0-0603d0d7e67a",
+          "6cecad8f-7715-54f6-9297-e6c18a9aa7f1",
+          "d80339d0-4c86-5027-ad1c-40c5f99ed8f1",
+          "bf46e8f9-3931-5cc8-b56f-979346fe221c",
+          "4c03c04c-4364-52c1-8268-073ce6f19ce5"
+        ],
+        "ui": {
+          "x": 60,
+          "y": 540,
+          "color": "#8B5CF6"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "0489ace8-8f7f-55fa-9101-d1bd3e7d75a3": {
+        "id": "0489ace8-8f7f-55fa-9101-d1bd3e7d75a3",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "cor_hex",
+        "comment": "Cor de exibicao no dashboard",
+        "dataType": "VARCHAR(7)",
+        "default": "#38BDF8",
+        "options": 8
+      },
+      "09c532f0-bdb4-504a-863a-be3cdd126b53": {
+        "id": "09c532f0-bdb4-504a-863a-be3cdd126b53",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "nome",
+        "comment": "Nome amigavel da conta",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "156a3cc9-8f6c-5aab-80dc-4d44e7939c6c": {
+        "id": "156a3cc9-8f6c-5aab-80dc-4d44e7939c6c",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "moeda",
+        "comment": "Moeda padrao (BRL)",
+        "dataType": "CHAR(3)",
+        "default": "BRL",
+        "options": 8
+      },
+      "49c8f753-798a-5f1b-9abe-c145e01a267d": {
+        "id": "49c8f753-798a-5f1b-9abe-c145e01a267d",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "id",
+        "comment": "PK - Identificador autoincremento",
+        "dataType": "BIGINT",
+        "options": 11
+      },
+      "606d50ae-d4e3-5d18-934a-0ca16c79f8b7": {
+        "id": "606d50ae-d4e3-5d18-934a-0ca16c79f8b7",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "created_at",
+        "comment": "Data/hora de criacao UTC",
+        "dataType": "TIMESTAMPTZ",
+        "default": "NOW()",
+        "options": 8
+      },
+      "776ef481-9f8d-501a-ae2f-30ea7a6587bb": {
+        "id": "776ef481-9f8d-501a-ae2f-30ea7a6587bb",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "numero_conta",
+        "comment": "Numero da conta com digito",
+        "dataType": "VARCHAR(30)",
+        "options": 0
+      },
+      "8ddc693c-b9dd-51aa-8044-f430bd2c3d67": {
+        "id": "8ddc693c-b9dd-51aa-8044-f430bd2c3d67",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "tipo_conta",
+        "comment": "CORRENTE | INVESTIMENTO | PAGAMENTOS",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "a996cde1-09fb-5e8b-ae47-05e1c7858008": {
+        "id": "a996cde1-09fb-5e8b-ae47-05e1c7858008",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "codigo",
+        "comment": "UQ - Codigo institucional da conta (ex: ITAU-MOV)",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "b89fdf3c-3acd-5962-8611-8a9df140be72": {
+        "id": "b89fdf3c-3acd-5962-8611-8a9df140be72",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "data_saldo_inicial",
+        "comment": "Data base do saldo inicial",
+        "dataType": "DATE",
+        "default": "2026-01-01",
+        "options": 8
+      },
+      "b92ade59-8cb6-50eb-ae12-d3f2bd20cccb": {
+        "id": "b92ade59-8cb6-50eb-ae12-d3f2bd20cccb",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "agencia",
+        "comment": "Numero da agencia",
+        "dataType": "VARCHAR(20)",
+        "options": 0
+      },
+      "cd3cd792-c05c-5a87-b329-8da672a7525a": {
+        "id": "cd3cd792-c05c-5a87-b329-8da672a7525a",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "ativo",
+        "comment": "Conta ativa no exercicio",
+        "dataType": "BOOLEAN",
+        "default": "TRUE",
+        "options": 8
+      },
+      "d483e743-8a87-50d4-ba1c-bdc03fe7c43f": {
+        "id": "d483e743-8a87-50d4-ba1c-bdc03fe7c43f",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "saldo_inicial",
+        "comment": "Saldo de abertura em 01/01/2026",
+        "dataType": "NUMERIC(14,2)",
+        "default": "0.00",
+        "options": 8
+      },
+      "e025237d-aae2-5c4c-8919-fe300e754071": {
+        "id": "e025237d-aae2-5c4c-8919-fe300e754071",
+        "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+        "name": "instituicao",
+        "comment": "Banco ou instituicao financeira",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "053ebf45-2ff6-58e5-90fe-0261f3773918": {
+        "id": "053ebf45-2ff6-58e5-90fe-0261f3773918",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "documento_ref",
+        "comment": "Numero NF / DARF / Documento",
+        "dataType": "VARCHAR(40)",
+        "options": 0
+      },
+      "20e3ff6b-6401-5a30-973c-0ad6445bb346": {
+        "id": "20e3ff6b-6401-5a30-973c-0ad6445bb346",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "contraparte",
+        "comment": "Cliente, fornecedor ou orgao",
+        "dataType": "VARCHAR(120)",
+        "options": 8
+      },
+      "2656210d-5881-5c9c-9f3e-93db68c914d7": {
+        "id": "2656210d-5881-5c9c-9f3e-93db68c914d7",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "descricao",
+        "comment": "Historico do lancamento",
+        "dataType": "VARCHAR(180)",
+        "options": 8
+      },
+      "297529d6-348f-545e-b634-147547622ba9": {
+        "id": "297529d6-348f-545e-b634-147547622ba9",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "categoria_id",
+        "comment": "FK -> categorias_financeiras.id (ON DELETE RESTRICT)",
+        "dataType": "BIGINT",
+        "options": 8
+      },
+      "30ce8261-c414-5582-9838-c31eb0377bd9": {
+        "id": "30ce8261-c414-5582-9838-c31eb0377bd9",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "status",
+        "comment": "PAGO | PENDENTE | ATRASADO",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "3cced34e-6697-50e1-bcea-d48b04faac2d": {
+        "id": "3cced34e-6697-50e1-bcea-d48b04faac2d",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "centro_custo",
+        "comment": "Centro de custo gerencial",
+        "dataType": "VARCHAR(60)",
+        "default": "Corporativo",
+        "options": 8
+      },
+      "a67b7e7f-9808-5d51-93f2-7ba24711536e": {
+        "id": "a67b7e7f-9808-5d51-93f2-7ba24711536e",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "conta_id",
+        "comment": "FK -> contas_bancarias.id (ON DELETE RESTRICT)",
+        "dataType": "BIGINT",
+        "options": 8
+      },
+      "bb7955f3-c23b-5dc4-9010-f74e43386d34": {
+        "id": "bb7955f3-c23b-5dc4-9010-f74e43386d34",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "observacao",
+        "comment": "Observacoes complementares",
+        "dataType": "TEXT",
+        "options": 0
+      },
+      "c3959a9e-cc5e-5d97-9ccb-e1a386da0b85": {
+        "id": "c3959a9e-cc5e-5d97-9ccb-e1a386da0b85",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "data_vencimento",
+        "comment": "Data de vencimento",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "d02a961c-cbfa-59cc-bd33-b49f14b6f95c": {
+        "id": "d02a961c-cbfa-59cc-bd33-b49f14b6f95c",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "tipo",
+        "comment": "RECEITA | DESPESA (validado por trigger)",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "d226623c-6445-589b-ba78-1e5b8815b1d2": {
+        "id": "d226623c-6445-589b-ba78-1e5b8815b1d2",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "created_at",
+        "comment": "Data/hora de criacao UTC",
+        "dataType": "TIMESTAMPTZ",
+        "default": "NOW()",
+        "options": 8
+      },
+      "d7ecd125-6a2a-542a-b01f-2091a060e1b3": {
+        "id": "d7ecd125-6a2a-542a-b01f-2091a060e1b3",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "data_pagamento",
+        "comment": "Data efetiva de pagamento (NULL se aberto)",
+        "dataType": "DATE",
+        "options": 0
+      },
+      "de0052cf-c648-56fa-b1a2-09443997f755": {
+        "id": "de0052cf-c648-56fa-b1a2-09443997f755",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "id",
+        "comment": "PK - Identificador autoincremento",
+        "dataType": "BIGINT",
+        "options": 11
+      },
+      "ed9218d6-7fe8-5ab5-a2b8-a5cd406da4e8": {
+        "id": "ed9218d6-7fe8-5ab5-a2b8-a5cd406da4e8",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "valor",
+        "comment": "Valor do lancamento (> 0)",
+        "dataType": "NUMERIC(14,2)",
+        "options": 8
+      },
+      "f951dd63-90a7-583a-8240-6c1923508b72": {
+        "id": "f951dd63-90a7-583a-8240-6c1923508b72",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "forma_pagamento",
+        "comment": "PIX | TED | BOLETO | DEBITO_AUTO | CARTAO_CORP | RENDIMENTO",
+        "dataType": "VARCHAR(25)",
+        "options": 8
+      },
+      "fe104095-7721-5b24-86ef-ff17eda3e32f": {
+        "id": "fe104095-7721-5b24-86ef-ff17eda3e32f",
+        "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+        "name": "competencia",
+        "comment": "Mes de competencia (YYYY-MM-01)",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "0bff7884-46e5-566e-ba0f-9147318448f2": {
+        "id": "0bff7884-46e5-566e-ba0f-9147318448f2",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "grupo_dre",
+        "comment": "Grupo gerencial na DRE",
+        "dataType": "VARCHAR(40)",
+        "options": 8
+      },
+      "302e84cf-3b7d-54e6-9880-afda72599165": {
+        "id": "302e84cf-3b7d-54e6-9880-afda72599165",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "nome",
+        "comment": "Nome da categoria financeira",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "4c03c04c-4364-52c1-8268-073ce6f19ce5": {
+        "id": "4c03c04c-4364-52c1-8268-073ce6f19ce5",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "created_at",
+        "comment": "Data/hora de criacao UTC",
+        "dataType": "TIMESTAMPTZ",
+        "default": "NOW()",
+        "options": 8
+      },
+      "4ea49e9a-87ee-545d-b6a0-0603d0d7e67a": {
+        "id": "4ea49e9a-87ee-545d-b6a0-0603d0d7e67a",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "classificacao_custo",
+        "comment": "RECEITA | FIXO | VARIAVEL | TRIBUTARIO | FINANCEIRO",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      },
+      "5917cc45-8ef5-5b72-8413-095b915c2d4d": {
+        "id": "5917cc45-8ef5-5b72-8413-095b915c2d4d",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "id",
+        "comment": "PK - Identificador autoincremento",
+        "dataType": "BIGINT",
+        "options": 11
+      },
+      "6cecad8f-7715-54f6-9297-e6c18a9aa7f1": {
+        "id": "6cecad8f-7715-54f6-9297-e6c18a9aa7f1",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "cor_hex",
+        "comment": "Cor de exibicao no dashboard",
+        "dataType": "VARCHAR(7)",
+        "default": "#6366F1",
+        "options": 8
+      },
+      "bf46e8f9-3931-5cc8-b56f-979346fe221c": {
+        "id": "bf46e8f9-3931-5cc8-b56f-979346fe221c",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "ativo",
+        "comment": "Categoria ativa",
+        "dataType": "BOOLEAN",
+        "default": "TRUE",
+        "options": 8
+      },
+      "cfd586e3-a708-585f-b621-6219e4fe00d7": {
+        "id": "cfd586e3-a708-585f-b621-6219e4fe00d7",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "codigo",
+        "comment": "UQ - Codigo da categoria (ex: REC-RET)",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "d80339d0-4c86-5027-ad1c-40c5f99ed8f1": {
+        "id": "d80339d0-4c86-5027-ad1c-40c5f99ed8f1",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "ordem_dre",
+        "comment": "Ordem de apresentacao na DRE",
+        "dataType": "SMALLINT",
+        "default": "10",
+        "options": 8
+      },
+      "ea859273-2505-5f26-8e77-c8e05aebb739": {
+        "id": "ea859273-2505-5f26-8e77-c8e05aebb739",
+        "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+        "name": "tipo",
+        "comment": "RECEITA | DESPESA",
+        "dataType": "VARCHAR(15)",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "5995a98e-09ad-5dd1-a158-acccf08c6b30": {
+        "id": "5995a98e-09ad-5dd1-a158-acccf08c6b30",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "94da5743-62fc-5288-8c47-8685cd4b4ccc",
+          "columnIds": [
+            "49c8f753-798a-5f1b-9abe-c145e01a267d"
+          ]
+        },
+        "end": {
+          "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+          "columnIds": [
+            "a67b7e7f-9808-5d51-93f2-7ba24711536e"
+          ]
+        }
+      },
+      "8f4d855c-5786-51c3-a2a7-854d73bb182d": {
+        "id": "8f4d855c-5786-51c3-a2a7-854d73bb182d",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "bff1e8d9-2ebc-530b-b847-bd62afffbb7a",
+          "columnIds": [
+            "5917cc45-8ef5-5b72-8413-095b915c2d4d"
+          ]
+        },
+        "end": {
+          "tableId": "b747f959-f243-5c00-ae17-76557de674ba",
+          "columnIds": [
+            "297529d6-348f-545e-b634-147547622ba9"
+          ]
+        }
+      }
+    }
+  }
+}

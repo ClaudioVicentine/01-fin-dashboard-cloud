@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="corporate-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vértice Financeiro • Sistema ERP Cloud (2026)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css?v=20261203j" />
+  <link rel="stylesheet" href="css/app.css?v=20261203j" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261203j" />
+</head>
+<body class="erp-body">
+
+  <!-- =========================================================================
+       1. TOPBAR INSTITUCIONAL
+       ========================================================================= -->
+  <header class="erp-topbar">
+    <a href="#home" class="topbar-brand" id="brandHomeLink" data-tooltip-key="tipBrand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5l8 14L20 5" />
+          <path d="M8 5l4 7 4-7" opacity="0.55" />
+        </svg>
+      </div>
+      <div class="brand-title-wrap">
+        <div class="brand-name">Vértice <span>Financeiro</span></div>
+        <div class="brand-sub" data-i18n="brandSub">Gestão Financeira Cloud</div>
+      </div>
+    </a>
+
+    <div class="topbar-center">
+      <span class="topbar-window-tag" data-i18n="windowTag">Plataforma ERP:</span>
+      <span class="topbar-window-title" data-i18n="windowTitle">Vértice Financeiro • PostgreSQL Cloud (2026)</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="conn-badge offline" id="connBadge" data-tooltip-key="tipConn">
+        <span class="conn-dot"></span>
+        <span id="connLabel" data-i18n="statusOffline">Modo Demo Offline</span>
+      </div>
+
+      <!-- Seletor de 5 Temas -->
+      <div class="dropdown-wrap">
+        <button type="button" class="erp-dropdown-btn" id="themeTrigger" data-tooltip-key="tipTheme">
+          <span class="theme-dot" id="currentThemeDot" style="background: #1E344D;"></span>
+          <span id="currentThemeLabel" data-i18n="themeCorporate">Azul Corporativo</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="erp-dropdown-menu" id="themeMenu" role="menu">
+          <button type="button" class="erp-dropdown-opt active" data-theme="corporate-blue">
+            <span class="theme-dot" style="background: #1E344D;"></span>
+            <span data-i18n="themeCorporate">Azul Corporativo</span>
+          </button>
+          <button type="button" class="erp-dropdown-opt" data-theme="modern-dark">
+            <span class="theme-dot" style="background: #0F1A2B;"></span>
+            <span data-i18n="themeDark">Escuro Moderno</span>
+          </button>
+          <button type="button" class="erp-dropdown-opt" data-theme="soft-light">
+            <span class="theme-dot" style="background: #FFFFFF;"></span>
+            <span data-i18n="themeLight">Claro Suave</span>
+          </button>
+          <button type="button" class="erp-dropdown-opt" data-theme="lead-gray">
+            <span class="theme-dot" style="background: #282C34;"></span>
+            <span data-i18n="themeLead">Cinza Chumbo</span>
+          </button>
+          <button type="button" class="erp-dropdown-opt" data-theme="system-auto">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #0F1A2B 50%, #FFFFFF 50%);"></span>
+            <span data-i18n="themeSystem">Seguir Sistema</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletor de 4 Idiomas -->
+      <div class="dropdown-wrap">
+        <button type="button" class="erp-dropdown-btn" id="langTrigger" data-tooltip-key="tipLang">
+          <span id="currentLangLabel">🇧🇷 Português</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="erp-dropdown-menu" id="langMenu" role="menu">
+          <button type="button" class="erp-dropdown-opt active" data-lang="pt">🇧🇷 Português (BR)</button>
+          <button type="button" class="erp-dropdown-opt" data-lang="en">🇺🇸 English (US)</button>
+          <button type="button" class="erp-dropdown-opt" data-lang="es">🇪🇸 Español</button>
+          <button type="button" class="erp-dropdown-opt" data-lang="de">🇩🇪 Deutsch</button>
+        </div>
+      </div>
+
+      <div class="user-pill">
+        <div class="user-avatar">VC</div>
+        <div class="user-meta">
+          <strong>Vértice Demo</strong>
+          <span data-i18n="userRole">Portfólio Executivo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. RIBBON EM 2 FAIXAS
+       ========================================================================= -->
+  <section class="erp-ribbon" id="erpRibbon">
+    <div class="ribbon-tabs-bar">
+      <nav class="ribbon-tabs-list" role="tablist">
+        <button type="button" class="ribbon-tab-btn active" data-tab="home">
+          <span>🏠</span> <span data-i18n="tabHome">Início</span>
+        </button>
+        <button type="button" class="ribbon-tab-btn" data-tab="entries">
+          <span>📑</span> <span data-i18n="tabEntries">Lançamentos</span>
+        </button>
+        <button type="button" class="ribbon-tab-btn" data-tab="accounts">
+          <span>🏦</span> <span data-i18n="tabAccounts">Contas Bancárias</span>
+        </button>
+        <button type="button" class="ribbon-tab-btn" data-tab="categories">
+          <span>🗂️</span> <span data-i18n="tabCategories">Categorias &amp; DRE</span>
+        </button>
+        <button type="button" class="ribbon-tab-btn" data-tab="dashboards">
+          <span>📊</span> <span data-i18n="tabDashboards">Dashboards</span>
+        </button>
+      </nav>
+
+      <div class="ribbon-tabs-right">
+        <span class="readonly-tag" data-i18n="readonlyBadge">Somente Leitura • Demo Zero-Trust</span>
+        <button type="button" class="btn-pin-ribbon" id="btnPinRibbon" data-tooltip-key="tipPin">
+          <span id="pinIcon">📌</span>
+          <span id="pinLabel" data-i18n="pinCollapse">Recolher Faixa</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-strip">
+      <div class="ribbon-commands-area">
+        <!-- Grupo Exibição -->
+        <div class="ribbon-group">
+          <div class="ribbon-group-body">
+            <button type="button" class="ribbon-btn" id="ribBtnSheet" data-tooltip-key="tipModeSheet">
+              <span>▦</span>
+              <span data-i18n="btnSheet">Planilha</span>
+            </button>
+            <button type="button" class="ribbon-btn" id="ribBtnForm" data-tooltip-key="tipModeForm">
+              <span>📋</span>
+              <span data-i18n="btnForm">Tela / Ficha</span>
+            </button>
+          </div>
+          <div class="ribbon-group-label" data-i18n="grpViewMode">Exibição</div>
+        </div>
+
+        <!-- Grupo Navegação -->
+        <div class="ribbon-group">
+          <div class="ribbon-group-body">
+            <div class="ribbon-stack">
+              <button type="button" class="ribbon-btn-sm" id="ribNavFirst" data-tooltip-key="tipNavFirst">
+                ⏮ <span data-i18n="btnFirst">Primeiro</span>
+              </button>
+              <button type="button" class="ribbon-btn-sm" id="ribNavPrev" data-tooltip-key="tipNavPrev">
+                ◀ <span data-i18n="btnPrev">Anterior</span>
+              </button>
+            </div>
+            <div class="ribbon-stack">
+              <button type="button" class="ribbon-btn-sm" id="ribNavNext" data-tooltip-key="tipNavNext">
+                ▶ <span data-i18n="btnNext">Próximo</span>
+              </button>
+              <button type="button" class="ribbon-btn-sm" id="ribNavLast" data-tooltip-key="tipNavLast">
+                ⏭ <span data-i18n="btnLast">Último</span>
+              </button>
+            </div>
+          </div>
+          <div class="ribbon-group-label" data-i18n="grpNav">Navegação</div>
+        </div>
+
+        <!-- Grupo Ações & Exportação -->
+        <div class="ribbon-group">
+          <div class="ribbon-group-body">
+            <button type="button" class="ribbon-btn" id="ribBtnRefresh" data-tooltip-key="tipRefresh">
+              <span>🔄</span>
+              <span data-i18n="btnRefresh">Atualizar</span>
+            </button>
+            <button type="button" class="ribbon-btn" id="ribBtnClear" data-tooltip-key="tipClearFilters">
+              <span>🧹</span>
+              <span data-i18n="btnClearFilters">Limpar Filtros</span>
+            </button>
+            <div class="ribbon-stack">
+              <button type="button" class="ribbon-btn-sm" id="ribBtnExcel" data-tooltip-key="tipExcel">
+                📊 <span data-i18n="btnExcel">Excel (.xlsx)</span>
+              </button>
+              <button type="button" class="ribbon-btn-sm" id="ribBtnCsv" data-tooltip-key="tipCsv">
+                📄 <span data-i18n="btnCsv">CSV (.csv)</span>
+              </button>
+            </div>
+            <button type="button" class="ribbon-btn" id="ribBtnPrint" data-tooltip-key="tipPrint">
+              <span>🖨️</span>
+              <span data-i18n="btnPrint">Imprimir</span>
+            </button>
+          </div>
+          <div class="ribbon-group-label" data-i18n="grpActions">Ações &amp; Exportação</div>
+        </div>
+      </div>
+
+      <!-- Direita da Ribbon: Relógios + Card Institucional -->
+      <div class="ribbon-right-area">
+        <div class="ribbon-group">
+          <div class="ribbon-group-body">
+            <button type="button" class="ribbon-btn-sm" id="btnClockFormat" data-tooltip-key="tipClockToggle">
+              🕒 <span id="clockFormatLabel" data-i18n="btnClock24">24H</span>
+            </button>
+            <div class="clocks-strip">
+              <div class="clock-card">
+                <div class="clock-city">🇧🇷 Goiânia</div>
+                <div class="clock-time" id="clk-br">--:--:--</div>
+                <div class="clock-tz">BRT</div>
+              </div>
+              <div class="clock-card">
+                <div class="clock-city">🇨🇭 Zurique</div>
+                <div class="clock-time" id="clk-ch">--:--:--</div>
+                <div class="clock-tz">CET</div>
+              </div>
+              <div class="clock-card">
+                <div class="clock-city">🇺🇸 New York</div>
+                <div class="clock-time" id="clk-us">--:--:--</div>
+                <div class="clock-tz">EST</div>
+              </div>
+            </div>
+          </div>
+          <div class="ribbon-group-label" data-i18n="grpClocks">Fusos Horários</div>
+        </div>
+
+        <div class="inst-card">
+          <div class="inst-card-top">
+            <span class="inst-badge" data-i18n="instBadge">SCHEMA ISOLADO</span>
+            <span class="inst-safe" data-i18n="instSafe">Zero-Trust</span>
+          </div>
+          <div class="inst-title" data-i18n="instTitle">Vértice Consultoria</div>
+          <div class="inst-sub" data-i18n="instSub">FastAPI + PostgreSQL (demo_financeiro)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. ÁREA CENTRAL DE CONTEÚDO
+       ========================================================================= -->
+  <main class="erp-main">
+    <!-- 3A. TELA INICIAL -->
+    <section class="view-section active" id="view-home">
+      <div class="home-grid">
+        <div class="home-hero">
+          <div>
+            <span class="home-hero-badge" data-i18n="homeBadge">PORTFÓLIO CLOUD • DADOS 100% FICTÍCIOS (EXERCÍCIO 2026)</span>
+            <h2 data-i18n="homeTitle">Central Financeira Corporativa — Vértice Consultoria &amp; Analytics</h2>
+            <p data-i18n="homeDesc">
+              Sistema demonstrativo construído em arquitetura 3 camadas (Frontend Estático, API FastAPI e PostgreSQL isolado no Supabase). Navegue pelas tabelas em Modo Planilha com cabeçalho fixo ou abra qualquer registro no Modo Tela/Ficha detalhado.
+            </p>
+          </div>
+          <div class="home-stats-row">
+            <div class="home-stat-chip">
+              <span data-i18n="statAccounts">Contas Bancárias</span>
+              <strong id="homeStatAccounts">3</strong>
+            </div>
+            <div class="home-stat-chip">
+              <span data-i18n="statCategories">Categorias DRE</span>
+              <strong id="homeStatCategories">14</strong>
+            </div>
+            <div class="home-stat-chip">
+              <span data-i18n="statEntries">Lançamentos 2026</span>
+              <strong id="homeStatEntries">238</strong>
+            </div>
+            <div class="home-stat-chip">
+              <span data-i18n="statBalance">Saldo Atual Consolidado</span>
+              <strong id="homeStatBalance">R$ 810.615,37</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-cards-grid">
+          <article class="module-card">
+            <div>
+              <div class="module-card-head">
+                <div class="module-icon">📑</div>
+                <span class="status-badge badge-info">lancamentos_financeiros</span>
+              </div>
+              <h3 data-i18n="cardEntriesTitle">Lançamentos Financeiros</h3>
+              <p data-i18n="cardEntriesDesc">238 movimentações de 2026 com filtro instantâneo ao clicar em status, conta, categoria ou centro de custo.</p>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="btn-action primary" onclick="window.verticeApp.openModule('entries', 'sheet')" data-i18n="openSheet">Abrir Planilha</button>
+              <button type="button" class="btn-action" onclick="window.verticeApp.openModule('entries', 'form')" data-i18n="openForm">Abrir Tela/Ficha</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div>
+              <div class="module-card-head">
+                <div class="module-icon">🏦</div>
+                <span class="status-badge badge-success">contas_bancarias</span>
+              </div>
+              <h3 data-i18n="cardAccountsTitle">Contas Bancárias &amp; Saldos</h3>
+              <p data-i18n="cardAccountsDesc">Acompanhe saldo inicial, entradas pagas, saídas pagas, saldo atual e projeção bancária.</p>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="btn-action primary" onclick="window.verticeApp.openModule('accounts', 'sheet')" data-i18n="openSheet">Abrir Planilha</button>
+              <button type="button" class="btn-action" onclick="window.verticeApp.openModule('accounts', 'form')" data-i18n="openForm">Abrir Tela/Ficha</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div>
+              <div class="module-card-head">
+                <div class="module-icon">🗂️</div>
+                <span class="status-badge badge-neutral">categorias_financeiras</span>
+              </div>
+              <h3 data-i18n="cardCategoriesTitle">Categorias &amp; Plano DRE</h3>
+              <p data-i18n="cardCategoriesDesc">Estrutura completa do plano de contas mapeado para a DRE Gerencial em Caixa e Competência.</p>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="btn-action primary" onclick="window.verticeApp.openModule('categories', 'sheet')" data-i18n="openSheet">Abrir Planilha</button>
+              <button type="button" class="btn-action" onclick="window.verticeApp.openModule('categories', 'form')" data-i18n="openForm">Abrir Tela/Ficha</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div>
+              <div class="module-card-head">
+                <div class="module-icon">📊</div>
+                <span class="status-badge badge-warning">Chart.js</span>
+              </div>
+              <h3 data-i18n="cardDashTitle">Dashboards Executivos &amp; DRE</h3>
+              <p data-i18n="cardDashDesc">Painel com 6 KPIs, Fluxo de Caixa 12 meses, gráficos Chart.js interativos com drill-down e DRE Gerencial completa em Caixa e Competência.</p>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="btn-action primary" onclick="window.verticeApp.switchTab('dashboards')" data-i18n="openPreview">Abrir Dashboards</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. ÁREA UNIFICADA DAS TABELAS (MODO PLANILHA + MODO TELA/FICHA) -->
+    <section class="view-section" id="view-table">
+      <div class="module-header-bar">
+        <div class="module-title-block">
+          <h2 id="modTitle">Lançamentos Financeiros (2026)</h2>
+          <p id="modSub">Clique nas colunas para ordenar ou clique em Status, Conta, Categoria ou Centro de Custo para filtrar.</p>
+        </div>
+
+        <div class="module-header-actions">
+          <button type="button" class="btn-filters-trigger" id="btnToggleFilters" data-tooltip-key="tipToggleFilters">
+            🔍 <span data-i18n="btnFilters">Filtros</span>
+            <span class="filters-badge" id="activeFiltersCount" style="display: none;">0</span>
+          </button>
+
+          <button type="button" class="btn-filters-clear" id="btnHeaderClearFilters" data-tooltip-key="tipClearFilters">
+            🧹 <span data-i18n="btnClearFilters">Limpar Filtros</span>
+          </button>
+
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" id="swBtnSheet" data-tooltip-key="tipModeSheet">
+              ▦ <span data-i18n="btnSheet">Planilha</span>
+            </button>
+            <button type="button" class="mode-btn" id="swBtnForm" data-tooltip-key="tipModeForm">
+              📋 <span data-i18n="btnForm">Tela / Ficha</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tela Flutuante de Filtros (aberta pelo botão 🔍 Filtros) -->
+      <div class="filters-floating-panel" id="filtersPopover" role="dialog" aria-modal="false" aria-labelledby="fltPanelTitle">
+        <div class="filters-floating-head" id="filtersDragHandle">
+          <div class="filters-head-left">
+            <span>🔍</span>
+            <span id="fltPanelTitle" data-i18n="fltPanelTitle">Filtros &amp; Pesquisa</span>
+            <span class="filters-live-pill" id="fltLiveCount">0</span>
+          </div>
+          <button type="button" class="filters-close-btn" id="btnCloseFilters" data-tooltip-key="tipCloseFilters" aria-label="Fechar">✕</button>
+        </div>
+        <div class="filters-floating-body" id="filtersBar"></div>
+        <div class="filters-floating-foot">
+          <button type="button" class="btn-action" id="btnPopClear" data-tooltip-key="tipClearFilters">
+            🧹 <span data-i18n="btnClearFilters">Limpar Filtros</span>
+          </button>
+          <button type="button" class="btn-action primary" id="btnPopClose">
+            ✓ <span data-i18n="btnDone">Concluir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modo Planilha (Cabeçalho Fixo Sticky + Células Clicáveis) -->
+      <div class="sheet-panel" id="sheetPanel">
+        <div class="table-scroll-container" id="tableScrollContainer">
+          <table class="erp-sheet-table" id="erpTable">
+            <thead id="erpTableHead"></thead>
+            <tbody id="erpTableBody"></tbody>
+          </table>
+        </div>
+        <div class="sheet-footer">
+          <div class="sheet-totals" id="sheetTotals"></div>
+          <div class="sheet-totals" id="sheetHint"></div>
+        </div>
+      </div>
+
+      <!-- Modo Tela / Ficha ("Tela Prompt") -->
+      <div class="form-panel" id="formPanel" style="display: none;">
+        <div class="form-nav-bar">
+          <div class="form-nav-controls">
+            <button type="button" class="btn-action" id="frmBtnFirst" data-tooltip-key="tipNavFirst">⏮ <span data-i18n="btnFirst">Primeiro</span></button>
+            <button type="button" class="btn-action" id="frmBtnPrev" data-tooltip-key="tipNavPrev">◀ <span data-i18n="btnPrev">Anterior</span></button>
+            <span class="record-counter" id="frmCounter">Registro 1 de 1</span>
+            <button type="button" class="btn-action" id="frmBtnNext" data-tooltip-key="tipNavNext"><span data-i18n="btnNext">Próximo</span> ▶</button>
+            <button type="button" class="btn-action" id="frmBtnLast" data-tooltip-key="tipNavLast"><span data-i18n="btnLast">Último</span> ⏭</button>
+            <select class="erp-select" id="frmJumpSelect" aria-label="Selecionar registro"></select>
+          </div>
+          <div class="form-nav-controls">
+            <button type="button" class="btn-action primary" id="frmBtnBackSheet">
+              ▦ <span data-i18n="btnBackSheet">Voltar para Planilha</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-scroll-body" id="formBody"></div>
+      </div>
+    </section>
+
+    <!-- 3C. ABA DASHBOARDS EXECUTIVOS (4 TELAS FOCADAS + FILTROS FLUTUANTES) -->
+    <section class="view-section" id="view-dashboards">
+      <div class="dash-layout">
+        <!-- Barra Única Compacta no Topo do Dashboard -->
+        <div class="dash-topbar">
+          <div class="dash-subtabs" role="tablist">
+            <button type="button" class="dash-subtab-btn active" data-screen="overview" data-tooltip-key="tipDashSubOverview">
+              📈 <span data-i18n="dashTabOverview">Visão Geral</span>
+            </button>
+            <button type="button" class="dash-subtab-btn" data-screen="costs" data-tooltip-key="tipDashSubCosts">
+              🥧 <span data-i18n="dashTabCosts">Custos &amp; Centros</span>
+            </button>
+            <button type="button" class="dash-subtab-btn" data-screen="treasury" data-tooltip-key="tipDashSubTreasury">
+              🏦 <span data-i18n="dashTabTreasury">Tesouraria &amp; Pendências</span>
+            </button>
+            <button type="button" class="dash-subtab-btn" data-screen="dre" data-tooltip-key="tipDashSubDre">
+              📑 <span data-i18n="dashTabDre">DRE Gerencial</span>
+            </button>
+          </div>
+
+          <div class="dash-controls-row">
+            <div class="regime-switch" data-tooltip-key="tipDashRegime">
+              <button type="button" class="regime-btn active" data-regime="CAIXA" data-i18n="regimeCaixa">Regime de Caixa</button>
+              <button type="button" class="regime-btn" data-regime="COMPETENCIA" data-i18n="regimeCompetencia">Competência</button>
+            </div>
+
+            <button type="button" class="btn-filters-trigger" id="dashBtnFilters" data-tooltip-key="tipDashFilters">
+              🔍 <span data-i18n="btnFilters">Filtros</span>
+              <span class="filters-badge" id="dashActiveFiltersCount" style="display: none;">0</span>
+            </button>
+
+            <button type="button" class="btn-filters-clear" id="dashBtnClear" data-tooltip-key="tipClearFilters">
+              🧹 <span data-i18n="btnClearFilters">Limpar Filtros</span>
+            </button>
+
+            <button type="button" class="btn-action" id="dashBtnPresent" data-tooltip-key="tipDashPresent">
+              ⛶ <span data-i18n="btnPresent">Apresentação</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tela Flutuante de Filtros do Dashboard -->
+        <div class="filters-floating-panel" id="dashFiltersPopover" role="dialog" aria-modal="false" aria-labelledby="dashFltTitle">
+          <div class="filters-floating-head" id="dashFiltersDragHandle">
+            <div class="filters-head-left">
+              <span>🔍</span>
+              <span id="dashFltTitle" data-i18n="dashFltPanelTitle">Filtros do Dashboard</span>
+              <span class="filters-live-pill" id="dashFltLiveRange">01–12/2026</span>
+            </div>
+            <button type="button" class="filters-close-btn" id="dashBtnCloseFilters" data-tooltip-key="tipCloseFilters" aria-label="Fechar">✕</button>
+          </div>
+          <div class="filters-floating-body">
+            <div class="filter-field full-span">
+              <label data-i18n="tipDashPeriod">Atalhos de Período</label>
+              <div class="period-pills">
+                <button type="button" class="period-pill active" data-m1="1" data-m2="12" data-i18n="perFullYear">Ano 2026</button>
+                <button type="button" class="period-pill" data-m1="1" data-m2="6" data-i18n="perH1">1º Sem</button>
+                <button type="button" class="period-pill" data-m1="7" data-m2="12" data-i18n="perH2">2º Sem</button>
+                <button type="button" class="period-pill" data-m1="10" data-m2="12" data-i18n="perQ4">Q4</button>
+              </div>
+            </div>
+            <div class="filter-field">
+              <label data-i18n="lblMonthStart">Mês Inicial</label>
+              <select class="erp-select" id="dashFltMesIni"></select>
+            </div>
+            <div class="filter-field">
+              <label data-i18n="lblMonthEnd">Mês Final</label>
+              <select class="erp-select" id="dashFltMesFim"></select>
+            </div>
+            <div class="filter-field">
+              <label data-i18n="lblAccount">Conta Bancária</label>
+              <select class="erp-select" id="dashFltConta"></select>
+            </div>
+            <div class="filter-field">
+              <label data-i18n="lblCostCenter">Centro de Custo</label>
+              <select class="erp-select" id="dashFltCC"></select>
+            </div>
+          </div>
+          <div class="filters-floating-foot">
+            <button type="button" class="btn-action" id="dashPopClear" data-tooltip-key="tipClearFilters">
+              🧹 <span data-i18n="btnClearFilters">Limpar Filtros</span>
+            </button>
+            <button type="button" class="btn-action primary" id="dashPopClose">
+              ✓ <span data-i18n="btnDone">Concluir</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TELA 1: VISÃO GERAL (4 KPIS + FLUXO DE CAIXA 2026 TELA CHEIA) -->
+        <div class="dash-screen active" id="dash-screen-overview">
+          <div class="kpi-row-4" id="dashKpisOverview"></div>
+          <article class="chart-card chart-card-full" data-tooltip-key="tipDashChartFlow">
+            <div class="chart-card-head">
+              <div>
+                <h3 data-i18n="chartFlowTitle">Fluxo de Caixa Mensal &amp; Saldo Acumulado (2026)</h3>
+                <p data-i18n="chartFlowSub">Barras: entradas/saídas pagas • Linhas: curva de saldo realizado e projetado</p>
+              </div>
+              <span class="chart-hint-tag" data-i18n="chartFlowHint">Clique no mês para filtrar</span>
+            </div>
+            <div class="chart-canvas-fill">
+              <canvas id="chartCashFlow"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- TELA 2: CUSTOS & CENTROS (3 KPIS + CATEGORIAS 50% | CENTROS 50%) -->
+        <div class="dash-screen" id="dash-screen-costs">
+          <div class="kpi-row-3" id="dashKpisCosts"></div>
+          <div class="dash-split-50">
+            <article class="chart-card" data-tooltip-key="tipDashChartCat">
+              <div class="chart-card-head">
+                <div>
+                  <h3 data-i18n="chartExpCatTitle">Composição de Despesas por Categoria</h3>
+                  <p data-i18n="chartExpCatSub">Participação percentual no período e regime selecionados</p>
+                </div>
+                <span class="chart-hint-tag" data-i18n="chartCatHint">Clique na fatia para filtrar</span>
+              </div>
+              <div class="chart-canvas-fill">
+                <canvas id="chartExpensesCat"></canvas>
+              </div>
+            </article>
+
+            <article class="chart-card" data-tooltip-key="tipDashChartCC">
+              <div class="chart-card-head">
+                <div>
+                  <h3 data-i18n="chartCCTitle">Receitas vs Despesas por Centro de Custo</h3>
+                  <p data-i18n="chartCCSub">Comparativo de rentabilidade entre áreas de negócio</p>
+                </div>
+                <span class="chart-hint-tag" data-i18n="chartHintDrill">Clique para detalhar</span>
+              </div>
+              <div class="chart-canvas-fill">
+                <canvas id="chartCostCenters"></canvas>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TELA 3: TESOURARIA & PENDÊNCIAS (4 KPIS + BANCOS 55% | PENDÊNCIAS 45%) -->
+        <div class="dash-screen" id="dash-screen-treasury">
+          <div class="kpi-row-4" id="dashKpisTreasury"></div>
+          <div class="dash-split-treasury">
+            <article class="chart-card" data-tooltip-key="tipDashChartBanks">
+              <div class="chart-card-head">
+                <div>
+                  <h3 data-i18n="chartBanksTitle">Evolução por Conta Bancária</h3>
+                  <p data-i18n="chartBanksSub">Saldo Inicial (01/01) vs Saldo Atual vs Saldo Projetado</p>
+                </div>
+                <span class="chart-hint-tag" data-i18n="chartHintDrill">Clique para detalhar</span>
+              </div>
+              <div class="chart-canvas-fill">
+                <canvas id="chartBanks"></canvas>
+              </div>
+            </article>
+
+            <article class="pending-card">
+              <div class="pending-card-head">
+                <div>
+                  <h3 data-i18n="pendingPanelTitle">Títulos em Atraso &amp; A Vencer</h3>
+                  <p data-i18n="pendingPanelSub">Clique em qualquer título para abrir a Ficha detalhada.</p>
+                </div>
+                <span class="status-badge badge-warning" id="pendingCountBadge">0</span>
+              </div>
+              <div class="pending-list-scroll" id="dashPendingList"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TELA 4: DRE GERENCIAL (3 KPIS MARGEM + DRE EM TELA CHEIA) -->
+        <div class="dash-screen" id="dash-screen-dre">
+          <div class="kpi-row-3" id="dashKpisDre"></div>
+          <article class="dre-card">
+            <div class="dre-card-head">
+              <div>
+                <h3 data-i18n="dreTitle">DRE Gerencial — Demonstração do Resultado do Exercício</h3>
+                <p data-i18n="dreSub">Clique em qualquer linha de categoria para auditar os lançamentos ou nos grupos para expandir/recolher.</p>
+              </div>
+              <button type="button" class="btn-action primary" id="btnExportDre" data-tooltip-key="tipDashExportDre">
+                📊 <span data-i18n="btnExportDre">Exportar DRE (.xlsx)</span>
+              </button>
+            </div>
+            <div class="dre-table-wrap">
+              <table class="dre-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="dreColAccount">Estrutura Gerencial / Categoria</th>
+                    <th class="num" data-i18n="dreColQty">Lanç.</th>
+                    <th class="num" data-i18n="dreColValue">Valor (R$)</th>
+                    <th class="num" data-i18n="dreColAV">AV (% s/ Rec. Líq.)</th>
+                  </tr>
+                </thead>
+                <tbody id="dreTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       4. BARRA DE STATUS INFERIOR
+       ========================================================================= -->
+  <footer class="erp-statusbar">
+    <div class="statusbar-left">
+      <span><strong data-i18n="sbSchema">Schema:</strong> <code>demo_financeiro</code></span>
+      <span class="status-sep">|</span>
+      <span><strong data-i18n="sbModule">Módulo:</strong> <span id="sbModuleVal">Início</span></span>
+      <span class="status-sep">|</span>
+      <span><strong data-i18n="sbSelected">Selecionado:</strong> <span id="sbSelectedVal">—</span></span>
+    </div>
+    <div class="statusbar-right">
+      <span data-i18n="sbShortcuts">Atalhos: ↑/↓ Navegar | Enter Abrir Ficha | Alt+R Atualizar</span>
+    </div>
+  </footer>
+
+  <!-- Tooltip Flutuante Multilíngue -->
+  <div class="vertice-tooltip" id="verticeTooltip" role="tooltip"></div>
+
+  <!-- Scripts (ordem obrigatória: config -> fallback_data -> i18n -> Chart.js -> ExcelJS -> excel-export -> app -> dashboard) -->
+  <script src="js/config.js?v=20261203j"></script>
+  <script src="js/fallback_data.js?v=20261203j"></script>
+  <script src="js/i18n.js?v=20261203j"></script>
+  <script src="js/vendor/chart.umd.min.js?v=20261203j"></script>
+  <script src="js/vendor/exceljs.min.js?v=20261203j"></script>
+  <script src="js/excel-export.js?v=20261203j"></script>
+  <script src="js/app.js?v=20261203j"></script>
+  <script src="js/dashboard.js?v=20261203j"></script>
+</body>
+</html>
