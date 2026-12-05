@@ -1,5 +1,6 @@
 # Vértice Financeiro Cloud • Sistema ERP & Dashboards Executivos (2026)
 
+[![Demo Online](https://img.shields.io/badge/Demo_Online-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://01-fin-dashboard-cloud.pages.dev)
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17_Supabase-336791?style=for-the-badge&logo=postgresql&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Read--Only_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-HTML5_%7C_CSS3_%7C_Vanilla_JS-1E344D?style=for-the-badge)
@@ -7,6 +8,10 @@
 ![ExcelJS](https://img.shields.io/badge/ExcelJS-4.4.0_.xlsx-217346?style=for-the-badge)
 ![Accessibilidade](https://img.shields.io/badge/WCAG_AA-%E2%89%A5_5.55%3A1-065F46?style=for-the-badge)
 ![Idiomas](https://img.shields.io/badge/i18n-PT_%7C_EN_%7C_ES_%7C_DE-26405E?style=for-the-badge)
+
+> [!TIP]
+> **Acesse a Aplicação ao Vivo (Produção):** [**https://01-fin-dashboard-cloud.pages.dev**](https://01-fin-dashboard-cloud.pages.dev)  
+> Hospedada em **Cloudflare Pages** conectada ao vivo à API **FastAPI na Oracle Cloud** e ao **PostgreSQL 17 no Supabase** (com fallback automático para **Modo Demo Offline** em caso de indisponibilidade).
 
 Plataforma demonstrativa completa de **Gestão Financeira Corporativa, Fluxo de Caixa e DRE Gerencial** construída para a empresa fictícia **Vértice Consultoria & Analytics Ltda.** (exercício fiscal de 2026, dados 100% sintéticos).
 
